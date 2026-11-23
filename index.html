@@ -353,7 +353,8 @@
     padding:28px; box-shadow:var(--shadow-sm);
     transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease;
   }
-  .proj-wrap:hover{ transform:translateY(-5px); box-shadow:var(--shadow-lg); border-color:var(--line-strong); }
+  .proj-wrap:hover:not(.no-link){ transform:translateY(-5px); box-shadow:var(--shadow-lg); border-color:var(--line-strong); }
+  .proj-wrap.no-link{ cursor:default; }
   .proj-media{ border-radius:18px; position:relative; overflow:hidden; line-height:0; aspect-ratio:1.95/1; background:var(--bg-elev-soft); }
   .proj-media img{ display:block; width:100%; height:100%; object-fit:contain; }
 
@@ -696,6 +697,43 @@
       <div class="proj-link-hint">Ver proyecto en vivo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></div>
     </div>
   </a>
+
+  <div class="proj-wrap reveal no-link" style="margin-top:28px;">
+    <div class="proj-media">
+      <img src="img/caso-vima.jpg" alt="Sitio institucional de VIMA, Virutas de Madera S.A., con video de la planta" loading="lazy">
+    </div>
+    <div class="proj-copy">
+      <div class="project-kicker"><div class="tag2">VIMA · Virutas de Madera S.A.</div><span class="live-status">En revisión</span></div>
+      <h3>La carta de presentación de una maderera industrial</h3>
+      <p>Sitio institucional para una empresa de virutas de madera — presenta la historia, el proceso productivo, la planta, los equipos y las certificaciones de la empresa, y recibe postulaciones laborales con currículum. Sin ventas ni cotizaciones en línea.</p>
+      <div class="proj-tags"><span>Presentación institucional</span><span>Proceso productivo</span><span>Certificaciones</span><span>Postulación laboral con CV</span><span>Hosting propio del cliente</span></div>
+    </div>
+  </div>
+
+  <a class="proj-wrap reveal" href="https://asistencia-alcantara.vercel.app" target="_blank" rel="noopener" aria-label="Ver Asistencia Alcántara en producción (abre en una pestaña nueva)" style="margin-top:28px;">
+    <div class="proj-media">
+      <img src="img/caso-asistencia-alcantara-login.jpg" alt="Pantalla de inicio de sesión de Asistencia Alcántara, sistema de marcaje NFC para trabajadores del fundo" loading="lazy">
+    </div>
+    <div class="proj-copy">
+      <div class="project-kicker"><div class="tag2">Asistencia Alcántara</div><span class="live-status">En producción</span></div>
+      <h3>El reloj control del fundo, en una tarjeta y un celular</h3>
+      <p>Marcaje de entrada y salida con tarjetas NFC para los trabajadores de un fundo — cada uno toca su tarjeta contra un Android y el registro queda al instante. Panel admin para enrolar tarjetas, gestionar trabajadores y exportar la nómina de horas trabajadas a Excel.</p>
+      <div class="proj-tags"><span>Marcaje con tarjeta NFC</span><span>Kiosco de entrada y salida</span><span>Gestión de trabajadores</span><span>Reporte de nómina</span><span>Excel exportable</span></div>
+      <div class="proj-link-hint">Ver proyecto en vivo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></div>
+    </div>
+  </a>
+
+  <div class="proj-wrap reveal no-link" style="margin-top:28px;">
+    <div class="proj-media">
+      <img src="img/caso-matrimonio-fernanda-rodrigo.jpg" alt="Sección de la ceremonia en la invitación digital de boda de Fernanda y Rodrigo, con la fotografía de la parroquia" loading="lazy">
+    </div>
+    <div class="proj-copy">
+      <div class="project-kicker"><div class="tag2">Fernanda &amp; Rodrigo</div><span class="live-status">En uso</span></div>
+      <h3>Una invitación de matrimonio hecha a medida de la pareja</h3>
+      <p>Invitación digital para una boda — ceremonia y recepción, cuenta regresiva, código de vestimenta, lista de novios y confirmación de asistencia directa por WhatsApp, con una ambientación propia para la pareja.</p>
+      <div class="proj-tags"><span>Cuenta regresiva</span><span>Confirmación por WhatsApp</span><span>Lista de novios</span><span>Código de vestimenta</span><span>Diseño a medida</span></div>
+    </div>
+  </div>
 </section>
 
 <section id="contacto">
