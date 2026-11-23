@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Política de privacidad | NortIA</title>
+<meta name="description" content="Política de privacidad del sitio de NortIA: qué datos se recopilan en el formulario de contacto, el asistente de chat y WhatsApp, y cómo se tratan.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233FD584' stroke-width='2'%3E%3Ccircle cx='12' cy='4' r='1.8' fill='%233FD584' stroke='none'/%3E%3Ccircle cx='5' cy='19' r='1.8' fill='%233FD584' stroke='none'/%3E%3Ccircle cx='12' cy='13' r='1.8' fill='%233FD584' stroke='none'/%3E%3Ccircle cx='19' cy='19' r='1.8' fill='%233FD584' stroke='none'/%3E%3Cpath d='M12 5.8V11.5M12 13L5.9 17.6M12 13l6.1 4.6'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NortIA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try{
+    var stored = localStorage.getItem('nortia-theme');
+    var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  }catch(e){}
+})();
+</script>
+<style>
+  :root{
+    --bg:#F5F5F7;
+    --bg-elev:#FFFFFF;
+    --bg-glass:rgba(255,255,255,0.72);
+    --ink:#1D1D1F;
+    --ink-soft:#6E6E73;
+    --ink-faint:#86868B;
+    --line:rgba(0,0,0,0.08);
+    --mint:#2E9B63;
+    --mint-glow:#3FD584;
+    --mint-tint:rgba(46,155,99,0.1);
+    --shadow-sm:0 4px 18px -8px rgba(0,0,0,0.1);
+    --shadow-lg:0 30px 70px -30px rgba(0,0,0,0.18);
+    --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+    color-scheme:light;
+  }
+  [data-theme="dark"]{
+    --bg:#000000;
+    --bg-elev:#131315;
+    --bg-glass:rgba(20,20,22,0.68);
+    --ink:#F5F5F7;
+    --ink-soft:#A1A1A6;
+    --ink-faint:#828288;
+    --line:rgba(255,255,255,0.1);
+    --mint:#3FD584;
+    --mint-glow:#3FD584;
+    --mint-tint:rgba(63,213,132,0.12);
+    --shadow-sm:0 4px 18px -8px rgba(0,0,0,0.5);
+    --shadow-lg:0 30px 70px -30px rgba(0,0,0,0.75);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--font-sans);
+    -webkit-font-smoothing:antialiased; transition:background .35s ease, color .35s ease;
+  }
+  ::selection{ background:var(--mint-glow); color:#06120c; }
+  a{ color:inherit; }
+
+  #navbar-wrap{ position:fixed; top:18px; left:0; right:0; z-index:70; display:flex; justify-content:center; padding:0 5vw; }
+  #navbar{
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    width:100%; max-width:720px; padding:11px 14px 11px 22px; border-radius:999px;
+    background:var(--bg-glass); border:1px solid var(--line);
+    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); box-shadow:var(--shadow-sm);
+  }
+  #wordmark{
+    display:flex; align-items:center; gap:9px; font-weight:800; font-size:16px; color:var(--ink);
+    letter-spacing:-0.01em; text-decoration:none;
+  }
+  #wordmark .accent{ color:var(--mint); }
+  #wordmark svg{ width:19px; height:19px; flex-shrink:0; color:var(--ink); }
+  .nav-right{ display:flex; align-items:center; gap:10px; }
+  .nav-inicio{ font-size:13px; font-weight:600; color:var(--ink-soft); text-decoration:none; }
+  .nav-inicio:hover{ color:var(--ink); }
+  .theme-toggle{
+    display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%;
+    border:1px solid var(--line); background:var(--bg-elev); color:var(--ink-soft); cursor:pointer;
+    transition:background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .theme-toggle:hover{ background:var(--mint-tint); color:var(--mint); transform:rotate(-8deg); }
+  .theme-toggle svg{ width:16px; height:16px; }
+  .theme-toggle .icon-sun{ display:none; }
+  [data-theme="dark"] .theme-toggle .icon-sun{ display:block; }
+  [data-theme="dark"] .theme-toggle .icon-moon{ display:none; }
+
+  main{ max-width:740px; margin:0 auto; padding:118px 6vw 60px; }
+  .legal-card{
+    background:var(--bg-elev); border:1px solid var(--line); border-radius:28px;
+    padding:44px 40px; box-shadow:var(--shadow-sm);
+  }
+  .legal-card h1{ font-size:clamp(26px,3vw,34px); font-weight:800; letter-spacing:-0.02em; }
+  .legal-updated{ margin-top:6px; font-size:13px; color:var(--ink-faint); }
+  .legal-section{ margin-top:30px; }
+  .legal-section h2{ font-size:15.5px; font-weight:700; letter-spacing:-0.01em; }
+  .legal-section p, .legal-section li{ margin-top:10px; font-size:14.5px; line-height:1.65; color:var(--ink-soft); }
+  .legal-section ul{ padding-left:20px; }
+  .legal-section a{ color:var(--mint); text-decoration:underline; text-underline-offset:2px; }
+  .legal-foot{ margin-top:28px; text-align:center; font-size:12.5px; color:var(--ink-faint); }
+
+  footer{ padding:36px 8vw; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); font-size:12px; color:var(--ink-soft); flex-wrap:wrap; gap:10px; }
+  .footer-legal a{ color:var(--ink-soft); text-decoration:none; }
+  .footer-legal a:hover{ color:var(--mint); text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<div id="navbar-wrap">
+  <nav id="navbar">
+    <a id="wordmark" href="/" aria-label="NortIA, volver al inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="4" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/><path d="M12 5.5V13M12 13L5 18.3M12 13L19 18.3"/></svg>Nort<span class="accent">IA</span></a>
+    <div class="nav-right">
+      <a class="nav-inicio" href="/">Volver al inicio</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar entre modo claro y oscuro" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<main>
+  <div class="legal-card">
+    <h1>Política de privacidad</h1>
+    <p class="legal-updated">Última actualización: 23 de noviembre de 2026</p>
+
+    <div class="legal-section">
+      <h2>1. Responsable</h2>
+      <p>El responsable de los datos tratados en este sitio es <strong>Nort IA SpA</strong>, RUT <strong>78.562.953-1</strong>, con domicilio en Cruz de Unco #970, Santa Cruz, Chile. Para cualquier consulta escribe a <a href="mailto:joaquinmarinay@gmail.com">joaquinmarinay@gmail.com</a>.</p>
+    </div>
+
+    <div class="legal-section">
+      <h2>2. Formulario de contacto</h2>
+      <p>El formulario "Recibe una propuesta inicial" no envía tus datos a ningún servidor de Nort IA SpA: al enviarlo, tu navegador abre tu propio cliente de correo con un mensaje precargado dirigido a joaquinmarinay@gmail.com. Tú decides si finalmente lo envías.</p>
+    </div>
+
+    <div class="legal-section">
+      <h2>3. Asistente de chat con inteligencia artificial</h2>
+      <p>El widget de chat del Sitio envía el texto que escribes a una función de nuestro servidor, que a su vez lo reenvía a la API de Claude (de Anthropic, PBC) para generar una respuesta automática.</p>
+      <p>Estos mensajes no se guardan en una base de datos. Se mantienen únicamente en la memoria temporal del servidor mientras dura la conversación y para aplicar un límite de mensajes por dirección IP (control antiabuso); esa información se pierde en cuanto el servidor se reinicia, lo que ocurre de forma habitual.</p>
+    </div>
+
+    <div class="legal-section">
+      <h2>4. WhatsApp</h2>
+      <p>Si nos escribes al número de WhatsApp de Nort IA SpA (mediante el botón "Escríbenos por WhatsApp" o directamente), tu mensaje puede ser respondido automáticamente por un asistente que también utiliza la API de Claude (Anthropic) para generar la respuesta, y la plataforma de WhatsApp Business de Meta para enviarla y recibirla.</p>
+      <p>Para dar continuidad a la conversación, el contenido de los últimos mensajes se conserva en memoria temporal (hasta 30 minutos de inactividad) y luego se descarta; tampoco se almacena en una base de datos.</p>
+    </div>
+
+    <div class="legal-section">
+      <h2>5. Encargados del tratamiento</h2>
+      <p>Para operar el Sitio y sus canales de atención se utilizan los siguientes proveedores, que actúan como encargados técnicos:</p>
+      <ul>
+        <li>Vercel Inc. — alojamiento del Sitio y de las funciones del servidor.</li>
+        <li>Anthropic, PBC — generación de respuestas del asistente de chat y de WhatsApp (API de Claude).</li>
+        <li>Meta Platforms, Inc. — envío y recepción de mensajes a través de WhatsApp Business.</li>
+      </ul>
+    </div>
+
+    <div class="legal-section">
+      <h2>6. Lo que este sitio no hace</h2>
+      <p>El Sitio no usa herramientas de analítica ni de publicidad, no vende ni cede datos a terceros con fines comerciales, y no mantiene una base de datos propia con tu información personal.</p>
+    </div>
+
+    <div class="legal-section">
+      <h2>7. Derechos del titular</h2>
+      <p>Conforme a la Ley N.º 19.628 sobre Protección de la Vida Privada (y a la Ley N.º 21.719, que la reemplaza progresivamente), puedes solicitar acceso, rectificación, cancelación u oposición al tratamiento de tus datos escribiendo a <a href="mailto:joaquinmarinay@gmail.com">joaquinmarinay@gmail.com</a>.</p>
+    </div>
+
+    <div class="legal-section">
+      <h2>8. Cambios a esta política</h2>
+      <p>Esta política puede actualizarse cuando cambien las funcionalidades del Sitio o la normativa aplicable. La fecha de la última actualización se indica al inicio de esta página.</p>
+    </div>
+  </div>
+
+  <p class="legal-foot">Nort<span style="color:var(--mint); font-weight:600;">IA</span> · Tu norte en la transformación digital</p>
+</main>
+
+<footer>
+  <span>Nort<span style="color:var(--mint);">IA</span> · Presentación de servicios · 2026</span>
+  <span>joaquinmarinay@gmail.com · +56 9 3430 4097 · Santa Cruz, Sexta Región, Chile</span>
+  <span class="footer-legal"><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a></span>
+</footer>
+
+<script>
+(function(){
+  var toggle = document.getElementById('theme-toggle');
+  toggle.setAttribute('aria-pressed', document.documentElement.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
+  toggle.addEventListener('click', function(){
+    var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    var next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    toggle.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+    try{ localStorage.setItem('nortia-theme', next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
