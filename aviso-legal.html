@@ -4,17 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<title>Aviso legal | NortIA</title>
-<meta name="description" content="Aviso legal del sitio de NortIA: identificación del responsable, condiciones de uso y propiedad intelectual.">
+<title>Aviso legal | AgriMind</title>
+<meta name="description" content="Aviso legal del sitio de AgriMind: identificación del responsable, condiciones de uso y propiedad intelectual.">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233FD584' stroke-width='2'%3E%3Ccircle cx='12' cy='4' r='1.8' fill='%233FD584' stroke='none'/%3E%3Ccircle cx='5' cy='19' r='1.8' fill='%233FD584' stroke='none'/%3E%3Ccircle cx='12' cy='13' r='1.8' fill='%233FD584' stroke='none'/%3E%3Ccircle cx='19' cy='19' r='1.8' fill='%233FD584' stroke='none'/%3E%3Cpath d='M12 5.8V11.5M12 13L5.9 17.6M12 13l6.1 4.6'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="NortIA">
+<meta name="apple-mobile-web-app-title" content="AgriMind">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -80,8 +81,10 @@
     display:flex; align-items:center; gap:9px; font-weight:800; font-size:16px; color:var(--ink);
     letter-spacing:-0.01em; text-decoration:none;
   }
-  #wordmark .accent{ color:var(--mint); }
-  #wordmark svg{ width:19px; height:19px; flex-shrink:0; color:var(--ink); }
+  .wordmark-logo{ height:28px; width:auto; display:block; }
+  .wordmark-logo.logo-dark{ display:none; }
+  [data-theme="dark"] .wordmark-logo.logo-light{ display:none; }
+  [data-theme="dark"] .wordmark-logo.logo-dark{ display:block; }
   .nav-right{ display:flex; align-items:center; gap:10px; }
   .nav-inicio{ font-size:13px; font-weight:600; color:var(--ink-soft); text-decoration:none; }
   .nav-inicio:hover{ color:var(--ink); }
@@ -119,7 +122,10 @@
 
 <div id="navbar-wrap">
   <nav id="navbar">
-    <a id="wordmark" href="/" aria-label="NortIA, volver al inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="4" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/><path d="M12 5.5V13M12 13L5 18.3M12 13L19 18.3"/></svg>Nort<span class="accent">IA</span></a>
+    <a id="wordmark" href="/" aria-label="AgriMind, volver al inicio">
+      <img class="wordmark-logo logo-light" src="/img/agrimind-logo-horizontal.svg" alt="AgriMind">
+      <img class="wordmark-logo logo-dark" src="/img/agrimind-logo-horizontal-blanco.svg" alt="AgriMind">
+    </a>
     <div class="nav-right">
       <a class="nav-inicio" href="/">Volver al inicio</a>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar entre modo claro y oscuro" aria-pressed="false">
@@ -158,7 +164,7 @@
 
     <div class="legal-section">
       <h2>5. Propiedad intelectual</h2>
-      <p>El diseño, los textos, el código y la marca "NortIA" son propiedad de Nort IA SpA. Queda prohibida su reproducción o uso no autorizado, salvo en los casos permitidos por la ley.</p>
+      <p>El diseño, los textos, el código y la marca "AgriMind" son propiedad de Nort IA SpA. Queda prohibida su reproducción o uso no autorizado, salvo en los casos permitidos por la ley.</p>
     </div>
 
     <div class="legal-section">
@@ -177,13 +183,13 @@
     </div>
   </div>
 
-  <p class="legal-foot">Nort<span style="color:var(--mint); font-weight:600;">IA</span> · Tu norte en la transformación digital</p>
+  <p class="legal-foot">AgriMind · Tu norte en la transformación digital</p>
 </main>
 
 <footer>
-  <span>Nort<span style="color:var(--mint);">IA</span> · Presentación de servicios · 2026</span>
+  <span>AgriMind · Presentación de servicios · 2026</span>
   <span>joaquinmarinay@gmail.com · +56 9 7522 1980 · Santa Cruz, Sexta Región, Chile</span>
-  <span class="footer-legal"><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a></span>
+  <span class="footer-legal"><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a> · AgriMind es una marca de Nort IA SpA</span>
 </footer>
 
 <script>

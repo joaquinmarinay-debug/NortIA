@@ -59,7 +59,7 @@ async function procesarMensaje(telefono: string, texto: string): Promise<void> {
     console.error("Error procesando mensaje de WhatsApp:", err);
     await enviarMensajeWhatsapp(
       telefono,
-      "Tuvimos un problema respondiendo automáticamente. En breve te contacta alguien del equipo de NortIA.",
+      "Tuvimos un problema respondiendo automáticamente. En breve te contacta alguien del equipo de AgriMind.",
     ).catch(() => {});
   }
 }

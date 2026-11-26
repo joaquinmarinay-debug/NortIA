@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AgriMind"><g transform="translate(0 0) scale(1)">
+<rect x="14" y="14" width="36" height="36" rx="8" fill="none" stroke="#F6F8F4" stroke-width="3.5"/>
+<path d="M24 14V6M32 14V6M40 14V6M24 50V58M32 50V58M40 50V58M14 24H6M14 32H6M14 40H6M50 24H58M50 32H58M50 40H58" stroke="#F6F8F4" stroke-width="3" stroke-linecap="round"/>
+<path d="M32 42V30M32 34C26 34 23 30 23 25C29 25 32 28 32 34M32 31C37 31 41 28 41 23C36 23 32 26 32 31" fill="none" stroke="#3FD584" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>
