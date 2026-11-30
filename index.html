@@ -248,11 +248,15 @@
   /* ---------- video intro ---------- */
   #video-intro{
     position:relative; min-height:100vh; height:100vh; padding:0; overflow:hidden;
+    background:#07140d;
   }
   .video-intro-media{
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
   }
   #video-intro .scrollcue{ position:absolute; bottom:38px; z-index:1; }
+  @media (max-width:560px){
+    #video-intro{ min-height:100svh; height:100svh; }
+  }
 
   .hero-glow{
     position:absolute; top:46%; left:50%; width:900px; height:900px;
@@ -313,11 +317,6 @@
 
   /* ---------- soluciones ---------- */
   #soluciones{ padding:108px 8vw; }
-  .video-showcase{
-    margin-top:40px; border-radius:24px; overflow:hidden; position:relative;
-    border:1px solid var(--line); box-shadow:var(--shadow-sm); background:#07140d; aspect-ratio:16/9;
-  }
-  .video-showcase video{ display:block; width:100%; height:100%; object-fit:cover; }
   .service-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:52px; }
   .service-card{
     min-height:278px; padding:28px; border:1px solid var(--line); border-radius:25px; background:var(--bg-elev);
@@ -608,16 +607,6 @@
     <div class="eyebrow">Lo que construimos</div>
     <h2>Una solución que se adapta a tu forma de trabajar.</h2>
     <p class="lede">Partimos del problema real de tu equipo y diseñamos la herramienta que hace falta — sin software genérico ni procesos impuestos.</p>
-  </div>
-  <div class="video-showcase reveal">
-    <video
-      id="video-resumen"
-      poster="img/video-poster.jpg"
-      autoplay muted loop playsinline preload="metadata"
-      aria-label="Video resumen: páginas web, plataformas SaaS y automatizaciones de AgriMind"
-    >
-      <source src="video/agrimind-resumen-servicios.mp4" type="video/mp4">
-    </video>
   </div>
   <div class="service-grid reveal-stagger">
     <article class="service-card">
@@ -1026,15 +1015,6 @@
     });
   }, {threshold:0.18});
   els.forEach(function(el){ io.observe(el); });
-})();
-
-(function(){
-  var video = document.getElementById('video-resumen');
-  if(!video) return;
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    video.removeAttribute('autoplay');
-    video.pause();
-  }
 })();
 
 (function(){
