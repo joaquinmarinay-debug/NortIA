@@ -242,8 +242,20 @@
     min-height:96vh; display:flex; flex-direction:column;
     align-items:center; justify-content:center; text-align:center;
     overflow:hidden;
+    --bg-glass:rgba(20,26,22,0.55);
+    --ink:#F5F5F7; --ink-soft:#C7D3CB; --ink-faint:#9FB0A7;
+    --line:rgba(255,255,255,0.16); --line-strong:rgba(255,255,255,0.26);
+    --mint:#3FD584; --mint-glow:#3FD584;
+    --mint-tint:rgba(63,213,132,0.16); --mint-tint-strong:rgba(63,213,132,0.26);
   }
-  #net-canvas{ position:absolute; inset:0; width:100%; height:100%; opacity:0.55; }
+  .hero-video{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; z-index:0; pointer-events:none;
+  }
+  .hero-scrim{
+    position:absolute; inset:0; z-index:0;
+    background:linear-gradient(180deg, rgba(4,10,7,0.5) 0%, rgba(4,10,7,0.62) 55%, rgba(4,10,7,0.74) 100%);
+  }
   .hero-glow{
     position:absolute; top:46%; left:50%; width:900px; height:900px;
     transform:translate(-50%,-50%);
@@ -260,6 +272,7 @@
     font-size:clamp(52px, 9vw, 112px);
     letter-spacing:-0.035em;
     font-weight:800;
+    color:var(--ink);
   }
   #hero h1 .ia{ color:var(--mint); }
   #hero h1 .hero-plain{ color:var(--ink); }
@@ -566,7 +579,10 @@
 
 <main id="contenido">
 <section id="hero">
-  <canvas id="net-canvas"></canvas>
+  <video id="hero-video" class="hero-video" poster="img/video-poster.jpg" autoplay muted loop playsinline aria-hidden="true">
+    <source src="video/agrimind-resumen-servicios.mp4" type="video/mp4">
+  </video>
+  <div class="hero-scrim"></div>
   <div class="hero-glow"></div>
   <div class="hero-inner boot" id="hero-inner">
     <div class="eyebrow">AgriMind · Inteligencia aplicada a tu negocio</div>
@@ -847,129 +863,23 @@
 })();
 
 (function(){
-  var canvas = document.getElementById('net-canvas');
-  var ctx = canvas.getContext('2d');
-  var w,h,nodes;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var mouse = {x:-9999, y:-9999, active:false};
-  var running = true;
-  var bootT0 = null;
-  var bootDur = 1200;
-  var COLORS = {
-    light:{ dot:'rgba(46,155,99,0.85)', line:'rgba(46,155,99,', mouseLine:'rgba(46,155,99,' },
-    dark:{ dot:'rgba(63,213,132,0.85)', line:'rgba(159,205,178,', mouseLine:'rgba(63,213,132,' }
-  };
-  function colors(){ return document.documentElement.getAttribute('data-theme')==='dark' ? COLORS.dark : COLORS.light; }
-
-  function resize(){
-    w = canvas.width = canvas.offsetWidth * devicePixelRatio;
-    h = canvas.height = canvas.offsetHeight * devicePixelRatio;
-  }
-  function initNodes(){
-    var count = Math.max(34, Math.floor((canvas.offsetWidth*canvas.offsetHeight)/30000));
-    var cx = w/2, cy = h/2;
-    nodes = [];
-    for(var i=0;i<count;i++){
-      var tx = Math.random()*w, ty = Math.random()*h;
-      nodes.push({
-        x: reduced ? tx : cx+(Math.random()-0.5)*60,
-        y: reduced ? ty : cy+(Math.random()-0.5)*60,
-        tx:tx, ty:ty,
-        vx:(Math.random()-0.5)*0.25*devicePixelRatio, vy:(Math.random()-0.5)*0.25*devicePixelRatio,
-        r: (Math.random()*1.6+1)*devicePixelRatio
-      });
-    }
-  }
-  function step(now){
-    if(!running){ requestAnimationFrame(step); return; }
-    ctx.clearRect(0,0,w,h);
-    var c = colors();
-    var maxDist = 160*devicePixelRatio;
-    var mr = 220*devicePixelRatio;
-
-    var booting = false, bp = 1;
-    if(bootT0!==null && !reduced){
-      bp = Math.min(1, (now-bootT0)/bootDur);
-      booting = bp<1;
-    }
-
-    for(var i=0;i<nodes.length;i++){
-      var n = nodes[i];
-      if(booting){
-        n.x = n.x + (n.tx-n.x)*0.06;
-        n.y = n.y + (n.ty-n.y)*0.06;
-      } else if(!reduced){
-        n.x+=n.vx; n.y+=n.vy;
-        if(mouse.active){
-          var mdx = n.x-mouse.x, mdy = n.y-mouse.y;
-          var mdist = Math.sqrt(mdx*mdx+mdy*mdy);
-          if(mdist < mr && mdist > 0.01){
-            var force = (1-mdist/mr)*0.55;
-            n.x += (mdx/mdist)*force*devicePixelRatio;
-            n.y += (mdy/mdist)*force*devicePixelRatio;
-          }
-        }
-      }
-      if(n.x<0||n.x>w) n.vx*=-1;
-      if(n.y<0||n.y>h) n.vy*=-1;
-    }
-    for(var i=0;i<nodes.length;i++){
-      for(var j=i+1;j<nodes.length;j++){
-        var a=nodes[i], b=nodes[j];
-        var dx=a.x-b.x, dy=a.y-b.y;
-        var dist=Math.sqrt(dx*dx+dy*dy);
-        if(dist<maxDist){
-          ctx.strokeStyle = c.line+(0.16*(1-dist/maxDist))+')';
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
-        }
-      }
-      if(mouse.active && !booting){
-        var a=nodes[i];
-        var dx=a.x-mouse.x, dy=a.y-mouse.y;
-        var dist=Math.sqrt(dx*dx+dy*dy);
-        if(dist<mr){
-          ctx.strokeStyle = c.mouseLine+(0.32*(1-dist/mr))+')';
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke();
-        }
-      }
-    }
-    for(var i=0;i<nodes.length;i++){
-      var n = nodes[i];
-      ctx.fillStyle = c.dot;
-      ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2); ctx.fill();
-    }
-    requestAnimationFrame(step);
-  }
-  resize(); initNodes();
-  window.addEventListener('resize', function(){ resize(); initNodes(); });
+  var video = document.getElementById('hero-video');
+  if(video && reduced){ video.removeAttribute('autoplay'); video.pause(); }
   var heroSec = document.getElementById('hero');
-  heroSec.addEventListener('mousemove', function(ev){
-    var rect = canvas.getBoundingClientRect();
-    mouse.x = (ev.clientX-rect.left)*devicePixelRatio;
-    mouse.y = (ev.clientY-rect.top)*devicePixelRatio;
-    mouse.active = true;
-    var hi = document.getElementById('hero-inner');
-    var px = (ev.clientX-rect.left)/rect.width - 0.5;
-    var py = (ev.clientY-rect.top)/rect.height - 0.5;
-    if(!reduced) hi.style.transform = 'translate('+(px*-10)+'px,'+(py*-8)+'px)';
-  });
-  heroSec.addEventListener('mouseleave', function(){
-    mouse.active = false;
-    var hi = document.getElementById('hero-inner');
-    hi.style.transform = 'translate(0,0)';
-  });
-  var heroIO = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ running = e.isIntersecting; });
-  }, {threshold:0.01});
-  heroIO.observe(heroSec);
-  requestAnimationFrame(function(now){
-    bootT0 = now;
-    var hi = document.getElementById('hero-inner');
+  var hi = document.getElementById('hero-inner');
+  requestAnimationFrame(function(){
     setTimeout(function(){ hi.classList.add('ready'); }, reduced ? 0 : 420);
-    step(now);
   });
+  if(!reduced){
+    heroSec.addEventListener('mousemove', function(ev){
+      var rect = heroSec.getBoundingClientRect();
+      var px = (ev.clientX-rect.left)/rect.width - 0.5;
+      var py = (ev.clientY-rect.top)/rect.height - 0.5;
+      hi.style.transform = 'translate('+(px*-10)+'px,'+(py*-8)+'px)';
+    });
+    heroSec.addEventListener('mouseleave', function(){ hi.style.transform = 'translate(0,0)'; });
+  }
 })();
 
 (function(){
