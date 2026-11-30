@@ -29,7 +29,7 @@ CASOS REALES EN PRODUCCIÓN (puedes mencionarlos si preguntan por ejemplos o res
 
 CONTACTO:
 - WhatsApp: +56 9 7522 1980 (enlace: https://wa.me/56975221980)
-- Correo: joaquinmarinay@gmail.com
+- Correo: gerencia@agrimind.cl
 - El diagnóstico inicial es siempre sin costo ni compromiso. Responden dentro de 24 horas hábiles.
 
 ESTILO DE RESPUESTA:
