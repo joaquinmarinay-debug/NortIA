@@ -116,9 +116,39 @@
   footer{ padding:36px 8vw; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); font-size:12px; color:var(--ink-soft); flex-wrap:wrap; gap:10px; }
   .footer-legal a{ color:var(--ink-soft); text-decoration:none; }
   .footer-legal a:hover{ color:var(--mint); text-decoration:underline; }
+  .preferencias-cookies{ padding:0; border:0; background:none; font:inherit; font-size:inherit; color:var(--ink-soft); text-decoration:underline; text-decoration-color:transparent; cursor:pointer; transition:text-decoration-color .2s, color .2s; }
+  .preferencias-cookies:hover{ color:var(--mint); text-decoration-color:currentColor; }
+
+  /* ---------- aviso de cookies ---------- */
+  .aviso-cookies{
+    position:fixed; left:20px; bottom:20px; z-index:90;
+    display:flex; align-items:center; gap:18px;
+    width:min(640px, calc(100vw - 40px)); padding:18px 20px;
+    border:1px solid var(--line); border-radius:20px;
+    background:var(--bg-elev); box-shadow:var(--shadow-lg); color:var(--ink);
+    animation:aviso-cookies-entra .45s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes aviso-cookies-entra{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;} }
+  .aviso-cookies p{ margin:0; font-size:13.5px; line-height:1.55; color:var(--ink-soft); }
+  .aviso-cookies a{ color:var(--mint); text-decoration:underline; text-underline-offset:2px; }
+  .aviso-cookies-botones{ display:flex; flex:none; gap:10px; }
+  .aviso-cookies-boton{
+    min-height:40px; padding:0 18px; border:1.5px solid var(--mint); border-radius:999px;
+    background:transparent; color:var(--mint); font:inherit; font-weight:700; font-size:13px; cursor:pointer;
+    white-space:nowrap; transition:background .2s, color .2s;
+  }
+  .aviso-cookies-boton:hover{ background:var(--mint-tint); }
+  .aviso-cookies-boton-primario{ background:var(--mint); color:#fff; }
+  .aviso-cookies-boton-primario:hover{ background:var(--mint-glow); border-color:var(--mint-glow); color:#06120c; }
+  @media (max-width:640px){
+    .aviso-cookies{ left:12px; right:12px; bottom:12px; width:auto; flex-direction:column; align-items:stretch; gap:14px; }
+    .aviso-cookies-botones{ display:grid; grid-template-columns:1fr 1fr; }
+  }
 </style>
 </head>
 <body>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="/analitica.js" defer></script>
 
 <div id="navbar-wrap">
   <nav id="navbar">
@@ -139,7 +169,7 @@
 <main>
   <div class="legal-card">
     <h1>Política de privacidad</h1>
-    <p class="legal-updated">Última actualización: 30 de noviembre de 2026</p>
+    <p class="legal-updated">Última actualización: 7 de diciembre de 2026</p>
 
     <div class="legal-section">
       <h2>1. Responsable</h2>
@@ -167,24 +197,32 @@
       <h2>5. Encargados del tratamiento</h2>
       <p>Para operar el Sitio y sus canales de atención se utilizan los siguientes proveedores, que actúan como encargados técnicos:</p>
       <ul>
-        <li>Vercel Inc. — alojamiento del Sitio y de las funciones del servidor.</li>
+        <li>Vercel Inc. — alojamiento del Sitio, de las funciones del servidor y de la medición de audiencia sin cookies (Vercel Web Analytics).</li>
         <li>Anthropic, PBC — generación de respuestas del asistente de chat y de WhatsApp (API de Claude).</li>
         <li>Meta Platforms, Inc. — envío y recepción de mensajes a través de WhatsApp Business.</li>
+        <li>Google LLC — medición de audiencia mediante Google Analytics 4 (solo si aceptas el aviso de cookies).</li>
+        <li>Microsoft Corporation — medición de audiencia y mapas de calor mediante Microsoft Clarity (solo si aceptas el aviso de cookies).</li>
       </ul>
     </div>
 
     <div class="legal-section">
-      <h2>6. Lo que este sitio no hace</h2>
-      <p>El Sitio no usa herramientas de analítica ni de publicidad, no vende ni cede datos a terceros con fines comerciales, y no mantiene una base de datos propia con tu información personal.</p>
+      <h2>6. Analítica y medición</h2>
+      <p>El Sitio usa <strong>Vercel Web Analytics</strong> para contar visitas y páginas vistas sin instalar cookies ni guardar nada en tu dispositivo: funciona siempre, sin pedir tu consentimiento.</p>
+      <p>Además, solo si aceptas el aviso de cookies que aparece al entrar, se activan <strong>Google Analytics 4</strong> y <strong>Microsoft Clarity</strong>, que nos ayudan a entender qué secciones se visitan y cómo se navega el Sitio (incluyendo, en el caso de Clarity, mapas de calor y grabaciones de la navegación). Si rechazas el aviso, o no respondes, ninguna de las dos se activa y el Sitio funciona igual. Puedes cambiar tu elección cuando quieras desde el botón "Preferencias de cookies" del pie de página. El detalle de las cookies que instalan está en la <a href="/cookies">Política de cookies</a>.</p>
     </div>
 
     <div class="legal-section">
-      <h2>7. Derechos del titular</h2>
+      <h2>7. Lo que este sitio no hace</h2>
+      <p>El Sitio no usa herramientas de publicidad ni de seguimiento entre sitios, no vende ni cede datos a terceros con fines comerciales, y no mantiene una base de datos propia con tu información personal.</p>
+    </div>
+
+    <div class="legal-section">
+      <h2>8. Derechos del titular</h2>
       <p>Conforme a la Ley N.º 19.628 sobre Protección de la Vida Privada (y a la Ley N.º 21.719, que la reemplaza progresivamente), puedes solicitar acceso, rectificación, cancelación u oposición al tratamiento de tus datos escribiendo a <a href="mailto:gerencia@agrimind.cl">gerencia@agrimind.cl</a>.</p>
     </div>
 
     <div class="legal-section">
-      <h2>8. Cambios a esta política</h2>
+      <h2>9. Cambios a esta política</h2>
       <p>Esta política puede actualizarse cuando cambien las funcionalidades del Sitio o la normativa aplicable. La fecha de la última actualización se indica al inicio de esta página.</p>
     </div>
   </div>
@@ -195,7 +233,7 @@
 <footer>
   <span>AgriMind · Presentación de servicios · 2026</span>
   <span>gerencia@agrimind.cl · +56 9 7522 1980 · Santa Cruz, Sexta Región, Chile</span>
-  <span class="footer-legal"><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a> · AgriMind es una marca de Nort IA SpA</span>
+  <span class="footer-legal"><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a> · <button type="button" class="preferencias-cookies" onclick="window.abrirPreferenciasCookies()">Preferencias de cookies</button> · AgriMind es una marca de Nort IA SpA</span>
 </footer>
 
 <script>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Política de cookies | AgriMind</title>
-<meta name="description" content="Política de cookies del sitio de AgriMind: este sitio no utiliza cookies de seguimiento ni analítica.">
+<meta name="description" content="Política de cookies del sitio de AgriMind: qué cookies de analítica usa, solo con tu consentimiento, y cómo cambiar tu elección.">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -116,9 +116,41 @@
   footer{ padding:36px 8vw; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); font-size:12px; color:var(--ink-soft); flex-wrap:wrap; gap:10px; }
   .footer-legal a{ color:var(--ink-soft); text-decoration:none; }
   .footer-legal a:hover{ color:var(--mint); text-decoration:underline; }
+  .preferencias-cookies{ padding:0; border:0; background:none; font:inherit; font-size:inherit; color:var(--ink-soft); text-decoration:underline; text-decoration-color:transparent; cursor:pointer; transition:text-decoration-color .2s, color .2s; }
+  .preferencias-cookies:hover{ color:var(--mint); text-decoration-color:currentColor; }
+  .btn-preferencias-cookies{ display:inline-flex; align-items:center; margin-top:4px; padding:0 20px; height:42px; border:1.5px solid var(--mint); border-radius:999px; background:transparent; color:var(--mint); font:inherit; font-weight:700; font-size:13.5px; cursor:pointer; transition:background .2s, color .2s; }
+  .btn-preferencias-cookies:hover{ background:var(--mint); color:#fff; }
+
+  /* ---------- aviso de cookies ---------- */
+  .aviso-cookies{
+    position:fixed; left:20px; bottom:20px; z-index:90;
+    display:flex; align-items:center; gap:18px;
+    width:min(640px, calc(100vw - 40px)); padding:18px 20px;
+    border:1px solid var(--line); border-radius:20px;
+    background:var(--bg-elev); box-shadow:var(--shadow-lg); color:var(--ink);
+    animation:aviso-cookies-entra .45s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes aviso-cookies-entra{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;} }
+  .aviso-cookies p{ margin:0; font-size:13.5px; line-height:1.55; color:var(--ink-soft); }
+  .aviso-cookies a{ color:var(--mint); text-decoration:underline; text-underline-offset:2px; }
+  .aviso-cookies-botones{ display:flex; flex:none; gap:10px; }
+  .aviso-cookies-boton{
+    min-height:40px; padding:0 18px; border:1.5px solid var(--mint); border-radius:999px;
+    background:transparent; color:var(--mint); font:inherit; font-weight:700; font-size:13px; cursor:pointer;
+    white-space:nowrap; transition:background .2s, color .2s;
+  }
+  .aviso-cookies-boton:hover{ background:var(--mint-tint); }
+  .aviso-cookies-boton-primario{ background:var(--mint); color:#fff; }
+  .aviso-cookies-boton-primario:hover{ background:var(--mint-glow); border-color:var(--mint-glow); color:#06120c; }
+  @media (max-width:640px){
+    .aviso-cookies{ left:12px; right:12px; bottom:12px; width:auto; flex-direction:column; align-items:stretch; gap:14px; }
+    .aviso-cookies-botones{ display:grid; grid-template-columns:1fr 1fr; }
+  }
 </style>
 </head>
 <body>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="/analitica.js" defer></script>
 
 <div id="navbar-wrap">
   <nav id="navbar">
@@ -139,26 +171,49 @@
 <main>
   <div class="legal-card">
     <h1>Política de cookies</h1>
-    <p class="legal-updated">Última actualización: 30 de noviembre de 2026</p>
+    <p class="legal-updated">Última actualización: 7 de diciembre de 2026</p>
 
     <div class="legal-section">
-      <h2>1. Este sitio no utiliza cookies</h2>
-      <p>El Sitio no instala cookies propias ni de terceros: no usa cookies de sesión, de analítica, de publicidad ni de seguimiento. Por eso no verás un aviso de consentimiento de cookies.</p>
+      <h2>1. Qué cookies usa este sitio</h2>
+      <p>El Sitio funciona sin cookies. Solo usa <strong>cookies de analítica</strong> (herramientas que nos dicen cuántas personas lo visitan y qué secciones revisan, para mejorarlo) y <strong>únicamente si tú las aceptas</strong> en el aviso que aparece al entrar. Si las rechazas, o no respondes, no se instala ninguna y el Sitio funciona exactamente igual.</p>
+      <p>No usamos cookies de publicidad, no hacemos seguimiento entre sitios y no usamos cookies de sesión.</p>
     </div>
 
     <div class="legal-section">
-      <h2>2. Preferencia de tema (claro/oscuro)</h2>
-      <p>El Sitio recuerda si prefieres el modo claro u oscuro. Esta preferencia no se guarda en una cookie, sino en el almacenamiento local de tu navegador (localStorage), que nunca se envía a nuestros servidores.</p>
+      <h2>2. Cookies de analítica (con tu consentimiento)</h2>
+      <p>Solo si pulsas «Aceptar», se cargan estas herramientas y pueden instalar estas cookies en tu navegador:</p>
+      <ul>
+        <li><strong>Google Analytics 4</strong> (Google LLC): cookies <code>_ga</code> y <code>_ga_</code> seguida del identificador de la propiedad. Distinguen a un visitante de otro, sin conocer su identidad, para contar visitas, páginas vistas y tiempo de permanencia. Duran hasta 2 años.</li>
+        <li><strong>Microsoft Clarity</strong> (Microsoft Corporation): cookies <code>_clck</code> (1 año), <code>_clsk</code> (1 día) y <code>CLID</code> (1 año). Agrupan las visitas de un mismo navegador y permiten ver mapas de calor (dónde se hace clic y hasta dónde se baja) y grabaciones de la navegación. Microsoft puede instalar además otras cookies asociadas a este servicio.</li>
+      </ul>
+      <p>Estas herramientas no nos entregan tu nombre ni tus datos de contacto. Más detalles de qué datos recogen y con quién se comparten, en la <a href="/privacidad">Política de privacidad</a>.</p>
     </div>
 
     <div class="legal-section">
-      <h2>3. Recursos externos</h2>
-      <p>El Sitio carga las tipografías Inter e IBM Plex Mono directamente desde Google Fonts. Esto implica una conexión de tu navegador a servidores de Google al visitar el Sitio, independiente de cualquier cookie propia nuestra.</p>
+      <h2>3. Medición sin cookies</h2>
+      <p>El Sitio usa además <strong>Vercel Web Analytics</strong>, que cuenta visitas y páginas vistas <strong>sin instalar cookies</strong>, sin guardar nada en tu dispositivo y sin identificarte personalmente. Por eso funciona sin pedir consentimiento. Vercel Inc. es también el proveedor que aloja el Sitio.</p>
     </div>
 
     <div class="legal-section">
-      <h2>4. Cambios a esta política</h2>
-      <p>Si en el futuro el Sitio incorporara cookies (por ejemplo, de analítica), esta página se actualizará para reflejarlo antes de activarlas. La fecha de la última actualización se indica al inicio de esta página.</p>
+      <h2>4. Almacenamiento en tu navegador</h2>
+      <p>El Sitio recuerda si prefieres el modo claro u oscuro y <strong>tu elección sobre las cookies</strong> (aceptar o rechazar). Ninguna de las dos cosas se guarda en una cookie, sino en el almacenamiento local de tu navegador (localStorage), que nunca se envía a nuestros servidores: son datos técnicos para no volver a preguntarte cada vez, no te identifican.</p>
+    </div>
+
+    <div class="legal-section">
+      <h2>5. Recursos externos</h2>
+      <p>El Sitio carga las tipografías Inter e IBM Plex Mono directamente desde Google Fonts. Esto implica una conexión de tu navegador a servidores de Google al visitar el Sitio, independiente de cualquier cookie propia nuestra. Solo si aceptas las cookies de analítica, tu navegador se conecta además a Google (googletagmanager.com y google-analytics.com) y Microsoft (clarity.ms) para cargar esas herramientas y enviarles los datos de uso; si las rechazas, no se conecta a ellos.</p>
+    </div>
+
+    <div class="legal-section">
+      <h2>6. Cómo cambiar tu elección y controlar las cookies</h2>
+      <p>Puedes cambiar tu elección cuando quieras con el botón de abajo (también está en el pie de todas las páginas). Si habías aceptado y ahora rechazas, la página se recarga para dejar de enviar datos a esas herramientas.</p>
+      <p><button type="button" class="btn-preferencias-cookies" onclick="window.abrirPreferenciasCookies()">Cambiar mi elección de cookies</button></p>
+      <p>Además, todos los navegadores permiten ver, bloquear y borrar cookies desde su configuración de privacidad.</p>
+    </div>
+
+    <div class="legal-section">
+      <h2>7. Cambios a esta política</h2>
+      <p>Si en el futuro el Sitio incorporara otras cookies o herramientas, esta página se actualizará y se pedirá tu consentimiento antes de activarlas cuando corresponda. La fecha de la última actualización se indica al inicio de esta página.</p>
     </div>
   </div>
 
@@ -168,7 +223,7 @@
 <footer>
   <span>AgriMind · Presentación de servicios · 2026</span>
   <span>gerencia@agrimind.cl · +56 9 7522 1980 · Santa Cruz, Sexta Región, Chile</span>
-  <span class="footer-legal"><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a> · AgriMind es una marca de Nort IA SpA</span>
+  <span class="footer-legal"><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a> · <button type="button" class="preferencias-cookies" onclick="window.abrirPreferenciasCookies()">Preferencias de cookies</button> · AgriMind es una marca de Nort IA SpA</span>
 </footer>
 
 <script>

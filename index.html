@@ -441,6 +441,34 @@
   footer{ padding:36px 8vw; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); font-size:12px; color:var(--ink-soft); flex-wrap:wrap; gap:10px; }
   .footer-legal a{ color:var(--ink-soft); text-decoration:none; }
   .footer-legal a:hover{ color:var(--mint); text-decoration:underline; }
+  .preferencias-cookies{ padding:0; border:0; background:none; font:inherit; font-size:inherit; color:var(--ink-soft); text-decoration:underline; text-decoration-color:transparent; cursor:pointer; transition:text-decoration-color .2s, color .2s; }
+  .preferencias-cookies:hover{ color:var(--mint); text-decoration-color:currentColor; }
+
+  /* ---------- aviso de cookies ---------- */
+  .aviso-cookies{
+    position:fixed; left:20px; bottom:20px; z-index:90;
+    display:flex; align-items:center; gap:18px;
+    width:min(640px, calc(100vw - 40px)); padding:18px 20px;
+    border:1px solid var(--line); border-radius:20px;
+    background:var(--bg-elev); box-shadow:var(--shadow-lg); color:var(--ink);
+    animation:aviso-cookies-entra .45s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes aviso-cookies-entra{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;} }
+  .aviso-cookies p{ margin:0; font-size:13.5px; line-height:1.55; color:var(--ink-soft); }
+  .aviso-cookies a{ color:var(--mint); text-decoration:underline; text-underline-offset:2px; }
+  .aviso-cookies-botones{ display:flex; flex:none; gap:10px; }
+  .aviso-cookies-boton{
+    min-height:40px; padding:0 18px; border:1.5px solid var(--mint); border-radius:999px;
+    background:transparent; color:var(--mint); font:inherit; font-weight:700; font-size:13px; cursor:pointer;
+    white-space:nowrap; transition:background .2s, color .2s;
+  }
+  .aviso-cookies-boton:hover{ background:var(--mint-tint); }
+  .aviso-cookies-boton-primario{ background:var(--mint); color:#fff; }
+  .aviso-cookies-boton-primario:hover{ background:var(--mint-glow); border-color:var(--mint-glow); color:#06120c; }
+  @media (max-width:640px){
+    .aviso-cookies{ left:12px; right:12px; bottom:12px; width:auto; flex-direction:column; align-items:stretch; gap:14px; }
+    .aviso-cookies-botones{ display:grid; grid-template-columns:1fr 1fr; }
+  }
 
   @media (max-width:900px){
     #dotnav{ display:none; }
@@ -541,6 +569,8 @@
 </style>
 </head>
 <body>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="/analitica.js" defer></script>
 
 <a class="skip-link" href="#contenido">Ir al contenido principal</a>
 
@@ -823,7 +853,7 @@
   <span>AgriMind · Presentación de servicios · 2026</span>
   <span>gerencia@agrimind.cl · +56 9 7522 1980 · Santa Cruz, Sexta Región, Chile</span>
   <span>Desarrollo Web · Apps · Automatización · Inteligencia Artificial</span>
-  <span class="footer-legal"><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a> · AgriMind es una marca de Nort IA SpA</span>
+  <span class="footer-legal"><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a> · <button type="button" class="preferencias-cookies" onclick="window.abrirPreferenciasCookies()">Preferencias de cookies</button> · AgriMind es una marca de Nort IA SpA</span>
 </footer>
 
 <button type="button" id="ai-chat-float" aria-label="Abrir asistente virtual de AgriMind" aria-expanded="false">
