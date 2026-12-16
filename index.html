@@ -358,12 +358,29 @@
   .pipe-step p{ font-size:13.5px; color:var(--ink-soft); line-height:1.58; }
 
   /* ---------- proyectos ---------- */
-  #proyectos{ padding:96px 8vw 100px; }
+  #proyectos{ padding:96px 0 100px; }
+  #proyectos .head-block{ padding-left:8vw; padding-right:8vw; }
+  .proj-scroll-hint{
+    display:flex; align-items:center; gap:8px; margin:-14px 8vw 28px;
+    font-size:12.5px; font-weight:500; color:var(--ink-faint);
+  }
+  .proj-scroll-hint svg{ width:15px; height:15px; color:var(--mint); flex:none; }
+  .proj-scroll{
+    display:flex; gap:28px; margin:0 0 0 0; padding:6px 8vw 30px;
+    overflow-x:auto; overflow-y:hidden; scroll-snap-type:x proximity; scroll-padding-left:8vw;
+    -webkit-overflow-scrolling:touch;
+  }
+  .proj-scroll:focus-visible{ outline:2px solid var(--mint); outline-offset:4px; }
+  .proj-scroll::-webkit-scrollbar{ height:8px; }
+  .proj-scroll::-webkit-scrollbar-track{ background:transparent; }
+  .proj-scroll::-webkit-scrollbar-thumb{ background:var(--line-strong); border-radius:99px; }
+  .proj-scroll::-webkit-scrollbar-thumb:hover{ background:var(--mint); }
   .proj-wrap{
-    display:grid; grid-template-columns:0.85fr 1.15fr; gap:44px; margin-top:34px; align-items:center;
+    display:grid; grid-template-columns:0.85fr 1.15fr; gap:44px; align-items:center;
     text-decoration:none; color:inherit; cursor:pointer;
     background:var(--bg-elev); border:1px solid var(--line); border-radius:28px;
     padding:28px; box-shadow:var(--shadow-sm);
+    flex:0 0 min(760px,86vw); scroll-snap-align:start;
     transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease;
   }
   .proj-wrap:hover:not(.no-link){ transform:translateY(-5px); box-shadow:var(--shadow-lg); border-color:var(--line-strong); }
@@ -476,6 +493,9 @@
     section{ padding:0 6vw; }
     .pipe-steps{ grid-template-columns:1fr 1fr !important; }
     .proj-wrap{ grid-template-columns:1fr !important; padding:20px; }
+    #proyectos .head-block{ padding-left:6vw; padding-right:6vw; }
+    .proj-scroll-hint{ margin-left:6vw; margin-right:6vw; }
+    .proj-scroll{ padding-left:6vw; padding-right:6vw; scroll-padding-left:6vw; }
     .contact-wrap{ grid-template-columns:1fr; gap:40px; }
     .contact-form .f-row{ grid-template-columns:1fr; }
     .service-grid{ grid-template-columns:1fr; }
@@ -684,6 +704,11 @@
     <h2>Casos reales, en producción</h2>
     <p class="lede">Sistemas a medida que ya reemplazan planillas, cuadernos y WhatsApp en negocios reales.</p>
   </div>
+  <div class="proj-scroll-hint reveal" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l7 7-7 7M21 12H3"/></svg>
+    Desliza o usa el scroll para ver todos los proyectos
+  </div>
+  <div class="proj-scroll" tabindex="0" role="region" aria-label="Proyectos — lista desplazable horizontalmente">
   <a class="proj-wrap reveal" href="https://dashboards-web-seven.vercel.app" target="_blank" rel="noopener" aria-label="Ver el Centro de Gestión Agrícola en producción (abre en una pestaña nueva)">
     <div class="proj-media">
       <img src="img/caso-alcantara-login.jpg" alt="Pantalla de inicio de sesión del Centro de Gestión Agrícola, Exportadora Alcántara" loading="lazy">
@@ -697,7 +722,7 @@
     </div>
   </a>
 
-  <a class="proj-wrap reveal" href="https://paltas-don-rorro.vercel.app" target="_blank" rel="noopener" aria-label="Ver Paltas Don Rorro en producción (abre en una pestaña nueva)" style="margin-top:28px;">
+  <a class="proj-wrap reveal" href="https://paltas-don-rorro.vercel.app" target="_blank" rel="noopener" aria-label="Ver Paltas Don Rorro en producción (abre en una pestaña nueva)">
     <div class="proj-media">
       <img src="img/caso-paltas-don-rorro.jpg" alt="Paltas Don Rorro — identidad de marca para negocio de compra y venta de paltas" loading="lazy">
     </div>
@@ -710,7 +735,7 @@
     </div>
   </a>
 
-  <a class="proj-wrap reveal" href="https://asesorias-mella.vercel.app" target="_blank" rel="noopener" aria-label="Ver el panel de Asesorías Mella en producción (abre en una pestaña nueva)" style="margin-top:28px;">
+  <a class="proj-wrap reveal" href="https://asesorias-mella.vercel.app" target="_blank" rel="noopener" aria-label="Ver el panel de Asesorías Mella en producción (abre en una pestaña nueva)">
     <div class="proj-media">
       <img src="img/caso-asesorias-mella-login.jpg" alt="Pantalla de inicio de sesión del panel de gestión de Asesorías Mella" loading="lazy">
     </div>
@@ -723,7 +748,7 @@
     </div>
   </a>
 
-  <a class="proj-wrap reveal" href="https://asesoriasmella.cl" target="_blank" rel="noopener" aria-label="Ver el sitio web de Asesorías Mella en producción (abre en una pestaña nueva)" style="margin-top:28px;">
+  <a class="proj-wrap reveal" href="https://asesoriasmella.cl" target="_blank" rel="noopener" aria-label="Ver el sitio web de Asesorías Mella en producción (abre en una pestaña nueva)">
     <div class="proj-media">
       <img src="img/caso-web-asesorias-mella.jpg" alt="Portada del sitio web de Asesorías Mella, con la fotografía de Elizabeth Mella y el eslogan Tu empresa en buenas manos" loading="lazy">
     </div>
@@ -736,7 +761,7 @@
     </div>
   </a>
 
-  <a class="proj-wrap reveal" href="https://la-santa-cruz.vercel.app" target="_blank" rel="noopener" aria-label="Ver Importadora La Santa Cruz en producción (abre en una pestaña nueva)" style="margin-top:28px;">
+  <a class="proj-wrap reveal" href="https://la-santa-cruz.vercel.app" target="_blank" rel="noopener" aria-label="Ver Importadora La Santa Cruz en producción (abre en una pestaña nueva)">
     <div class="proj-media">
       <img src="img/caso-la-santa-cruz.jpg" alt="Sitio web de Importadora La Santa Cruz — catálogo de componentes industriales" loading="lazy">
     </div>
@@ -749,7 +774,7 @@
     </div>
   </a>
 
-  <a class="proj-wrap reveal" href="https://vista-hermosa.vercel.app" target="_blank" rel="noopener" aria-label="Ver Vista Hermosa en producción (abre en una pestaña nueva)" style="margin-top:28px;">
+  <a class="proj-wrap reveal" href="https://vista-hermosa.vercel.app" target="_blank" rel="noopener" aria-label="Ver Vista Hermosa en producción (abre en una pestaña nueva)">
     <div class="proj-media">
       <img src="img/caso-vista-hermosa-dashboard.jpg" alt="Dashboard consolidado de gasto común y consumo eléctrico del condominio Vista Hermosa" loading="lazy">
     </div>
@@ -762,7 +787,7 @@
     </div>
   </a>
 
-  <div class="proj-wrap reveal no-link" style="margin-top:28px;">
+  <div class="proj-wrap reveal no-link">
     <div class="proj-media">
       <img src="img/caso-vima.jpg" alt="Sitio institucional de VIMA, Virutas de Madera S.A., con video de la planta" loading="lazy">
     </div>
@@ -774,7 +799,7 @@
     </div>
   </div>
 
-  <a class="proj-wrap reveal" href="https://asistencia-alcantara.vercel.app" target="_blank" rel="noopener" aria-label="Ver Asistencia Alcántara en producción (abre en una pestaña nueva)" style="margin-top:28px;">
+  <a class="proj-wrap reveal" href="https://asistencia-alcantara.vercel.app" target="_blank" rel="noopener" aria-label="Ver Asistencia Alcántara en producción (abre en una pestaña nueva)">
     <div class="proj-media">
       <img src="img/caso-asistencia-alcantara-login.jpg" alt="Pantalla de inicio de sesión de Asistencia Alcántara, sistema de marcaje NFC para trabajadores del fundo" loading="lazy">
     </div>
@@ -787,7 +812,7 @@
     </div>
   </a>
 
-  <div class="proj-wrap reveal no-link" style="margin-top:28px;">
+  <div class="proj-wrap reveal no-link">
     <div class="proj-media">
       <img src="img/caso-matrimonio-fernanda-rodrigo.jpg" alt="Sección de la ceremonia en la invitación digital de boda de Fernanda y Rodrigo, con la fotografía de la parroquia" loading="lazy">
     </div>
@@ -797,6 +822,7 @@
       <p>Invitación digital para una boda — ceremonia y recepción, cuenta regresiva, código de vestimenta, lista de novios y confirmación de asistencia directa por WhatsApp, con una ambientación propia para la pareja.</p>
       <div class="proj-tags"><span>Cuenta regresiva</span><span>Confirmación por WhatsApp</span><span>Lista de novios</span><span>Código de vestimenta</span><span>Diseño a medida</span></div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -1048,6 +1074,23 @@
     });
   }
   setTimeout(run, 500);
+})();
+
+(function(){
+  var track = document.querySelector('.proj-scroll');
+  if(!track) return;
+  track.addEventListener('wheel', function(e){
+    // Gesto ya horizontal (trackpad / shift+rueda): dejarlo nativo.
+    if(Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+    var max = track.scrollWidth - track.clientWidth;
+    if(max <= 0) return;
+    var enElInicio = track.scrollLeft <= 0;
+    var enElFinal = track.scrollLeft >= max - 1;
+    // Si ya llegó al límite en la dirección del gesto, se deja seguir con el scroll normal de la página.
+    if((e.deltaY < 0 && enElInicio) || (e.deltaY > 0 && enElFinal)) return;
+    e.preventDefault();
+    track.scrollLeft += e.deltaY;
+  }, { passive:false });
 })();
 
 (function(){
