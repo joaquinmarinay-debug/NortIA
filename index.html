@@ -1079,6 +1079,7 @@
 (function(){
   var track = document.querySelector('.proj-scroll');
   if(!track) return;
+  var moviendo = false;
   track.addEventListener('wheel', function(e){
     // Gesto ya horizontal (trackpad / shift+rueda): dejarlo nativo.
     if(Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
@@ -1089,7 +1090,16 @@
     // Si ya llegó al límite en la dirección del gesto, se deja seguir con el scroll normal de la página.
     if((e.deltaY < 0 && enElInicio) || (e.deltaY > 0 && enElFinal)) return;
     e.preventDefault();
-    track.scrollLeft += e.deltaY;
+    if(moviendo) return;
+    // Un paso de una tarjeta completa: con scroll-snap activo, un desplazamiento chico
+    // (el de un solo "tick" de rueda) queda dentro del margen de proximidad y el navegador
+    // lo revierte al punto de snap anterior. Avanzando una tarjeta entera cae dentro del
+    // margen del SIGUIENTE punto de snap, así que el cambio queda.
+    var tarjeta = track.querySelector('.proj-wrap');
+    var paso = tarjeta ? tarjeta.getBoundingClientRect().width + 28 : track.clientWidth * 0.86;
+    moviendo = true;
+    track.scrollBy({ left: e.deltaY > 0 ? paso : -paso, behavior:'smooth' });
+    setTimeout(function(){ moviendo = false; }, 550);
   }, { passive:false });
 })();
 
