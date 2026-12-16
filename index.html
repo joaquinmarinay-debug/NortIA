@@ -485,6 +485,10 @@
   #ai-chat-header{ display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid var(--line); flex-shrink:0; }
   #ai-chat-header .titulo{ display:flex; align-items:center; gap:9px; font-size:14px; font-weight:700; color:var(--ink); }
   #ai-chat-header .titulo svg{ width:17px; height:17px; color:var(--mint); flex-shrink:0; }
+  #ai-chat-header .titulo img{ width:17px; height:17px; flex-shrink:0; display:block; }
+  #ai-chat-header .titulo img.logo-dark{ display:none; }
+  [data-theme="dark"] #ai-chat-header .titulo img.logo-light{ display:none; }
+  [data-theme="dark"] #ai-chat-header .titulo img.logo-dark{ display:block; }
   #ai-chat-header .sub{ font-size:11px; color:var(--ink-soft); font-weight:500; margin-top:2px; }
   #ai-chat-close{
     width:28px; height:28px; border-radius:50%; border:none; background:var(--bg-elev-soft);
@@ -810,7 +814,8 @@
   <div id="ai-chat-header">
     <div>
       <div class="titulo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="4" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/><path d="M12 5.5V13M12 13L5 18.3M12 13L19 18.3"/></svg>
+        <img class="logo-light" src="img/agrimind-icono.svg" alt="" aria-hidden="true">
+        <img class="logo-dark" src="img/agrimind-icono-blanco.svg" alt="" aria-hidden="true">
         Asistente AgriMind
       </div>
       <div class="sub">Responde en segundos</div>
