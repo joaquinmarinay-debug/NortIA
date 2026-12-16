@@ -237,14 +237,6 @@
   #dotnav a.active .pip{ background:var(--mint-glow); transform:scale(1.5); box-shadow:0 0 8px 2px var(--mint-tint-strong); }
   #dotnav a.active .lbl{ opacity:1; transform:translateX(0); color:var(--mint); }
 
-  /* ---------- hero ---------- */
-  #hero{
-    min-height:96vh; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; text-align:center;
-    overflow:hidden;
-  }
-  #net-canvas{ position:absolute; inset:0; width:100%; height:100%; opacity:0.55; }
-
   /* ---------- video intro ---------- */
   #video-intro{
     position:relative; min-height:100vh; height:100vh; padding:0; overflow:hidden;
@@ -257,41 +249,6 @@
   @media (max-width:560px){
     #video-intro{ min-height:100svh; height:100svh; }
   }
-
-  .hero-glow{
-    position:absolute; top:46%; left:50%; width:900px; height:900px;
-    transform:translate(-50%,-50%);
-    background:radial-gradient(circle, var(--mint-tint-strong) 0%, var(--mint-tint) 40%, transparent 70%);
-    pointer-events:none; z-index:1; filter:blur(2px);
-    animation:pulse-glow 5s ease-in-out infinite;
-  }
-  @keyframes pulse-glow{ 0%,100%{ opacity:0.8; transform:translate(-50%,-50%) scale(1); } 50%{ opacity:1; transform:translate(-50%,-50%) scale(1.06); } }
-  .hero-inner{ position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; transition:transform .25s ease-out; will-change:transform; }
-  .hero-inner.boot{ opacity:0; transform:scale(0.94); transition:opacity 1.1s cubic-bezier(.16,.8,.3,1), transform 1.1s cubic-bezier(.16,.8,.3,1); }
-  .hero-inner.boot.ready{ opacity:1; transform:scale(1); }
-  .hero-inner .eyebrow{ justify-content:center; }
-  #hero h1{
-    font-size:clamp(52px, 9vw, 112px);
-    letter-spacing:-0.035em;
-    font-weight:800;
-  }
-  #hero h1 .ia{ color:var(--mint); }
-  #hero h1 .hero-plain{ color:var(--ink); }
-  #hero .tagline{
-    font-weight:400; color:var(--ink-soft); font-size:clamp(16px,1.7vw,20px);
-    margin-top:14px; max-width:44ch;
-  }
-  .hero-stats{ margin-top:44px; display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
-  .hero-stats .hs{
-    padding:22px 30px; text-align:center; min-width:150px;
-    background:var(--bg-glass); border:1px solid var(--line); border-radius:24px;
-    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-    box-shadow:var(--shadow-sm);
-    transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
-  }
-  .hero-stats .hs:hover{ transform:translateY(-4px); box-shadow:var(--shadow-lg); }
-  .hero-stats .hs b{ display:block; font-size:27px; font-weight:800; color:var(--mint); letter-spacing:-0.02em; }
-  .hero-stats .hs span{ display:block; margin-top:6px; font-size:11.5px; color:var(--ink-soft); max-width:16ch; }
 
   .scrollcue{
     position:absolute; bottom:38px; left:50%; transform:translateX(-50%);
@@ -449,12 +406,6 @@
   .cta-btn:hover{ transform:translateY(-3px) scale(1.02); box-shadow:0 18px 32px -14px var(--mint-tint-strong); background:var(--mint-glow); }
   .cta-ghost{ font-size:13px; font-weight:500; color:var(--ink-soft); text-decoration:none; padding:16px 10px; transition:color .2s ease; }
   .cta-ghost:hover{ color:var(--ink); }
-  .hero-ctas{ margin-top:34px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:center; }
-  .hero-reassurance{
-    margin-top:20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 12px;
-    font-size:12px; line-height:1.5; color:var(--ink-faint);
-  }
-  .hero-reassurance span{ width:7px; height:7px; border-radius:50%; background:var(--mint-glow); box-shadow:0 0 0 4px var(--mint-tint); }
   footer{ padding:36px 8vw; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); font-size:12px; color:var(--ink-soft); flex-wrap:wrap; gap:10px; }
   .footer-legal a{ color:var(--ink-soft); text-decoration:none; }
   .footer-legal a:hover{ color:var(--mint); text-decoration:underline; }
@@ -500,22 +451,10 @@
     .contact-form .f-row{ grid-template-columns:1fr; }
     .service-grid{ grid-template-columns:1fr; }
     .diagnostic-banner{ align-items:flex-start; flex-direction:column; }
-    #hero h1{ font-size:15vw; }
   }
   @media (max-width:560px){
-    #hero{
-      min-height:auto;
-      justify-content:flex-start;
-      padding:112px 6vw 92px;
-    }
-    .hero-inner{ width:100%; }
-    #hero h1{ font-size:clamp(46px,14.5vw,58px); line-height:.98; }
-    #hero .tagline{ max-width:25ch; }
-    .hero-stats{ margin-top:32px; }
     .scrollcue{ display:none; }
     .pipe-steps{ grid-template-columns:1fr !important; }
-    .hero-stats{ flex-direction:column; width:100%; }
-    .hero-stats .hs{ width:100%; }
     #soluciones{ padding-top:78px; padding-bottom:78px; }
     .service-card{ min-height:0; }
   }
@@ -596,7 +535,7 @@
 
 <div id="navbar-wrap">
   <nav id="navbar">
-    <a id="wordmark" href="#hero" aria-label="AgriMind, volver al inicio">
+    <a id="wordmark" href="#video-intro" aria-label="AgriMind, volver al inicio">
       <img class="wordmark-logo logo-light" src="img/agrimind-logo-horizontal.svg" alt="AgriMind">
       <img class="wordmark-logo logo-dark" src="img/agrimind-logo-horizontal-blanco.svg" alt="AgriMind">
     </a>
@@ -616,7 +555,7 @@
 <div id="conduit"><div id="conduit-fill"><div id="conduit-dot"></div></div></div>
 
 <nav id="dotnav">
-  <a href="#hero" data-label="Inicio"><span class="lbl">Inicio</span><span class="pip"></span></a>
+  <a href="#video-intro" data-label="Inicio"><span class="lbl">Inicio</span><span class="pip"></span></a>
   <a href="#soluciones" data-label="Soluciones"><span class="lbl">Soluciones</span><span class="pip"></span></a>
   <a href="#proceso" data-label="Proceso"><span class="lbl">Proceso</span><span class="pip"></span></a>
   <a href="#proyectos" data-label="Proyectos"><span class="lbl">Proyectos</span><span class="pip"></span></a>
@@ -628,27 +567,6 @@
   <video id="intro-video" class="video-intro-media" poster="img/video-poster.jpg" autoplay muted loop playsinline aria-hidden="true">
     <source src="video/agrimind-resumen-servicios.mp4" type="video/mp4">
   </video>
-  <div class="scrollcue"><span>Scroll</span><span class="wire"></span></div>
-</section>
-
-<section id="hero">
-  <canvas id="net-canvas"></canvas>
-  <div class="hero-glow"></div>
-  <div class="hero-inner boot" id="hero-inner">
-    <div class="eyebrow">AgriMind · Inteligencia aplicada a tu negocio</div>
-    <h1>Tu operación,<br><span class="ia">más inteligente.</span></h1>
-    <p class="tagline">Creamos sitios, plataformas, automatizaciones e IA para que tu equipo deje de perseguir datos y pueda avanzar con claridad.</p>
-    <div class="hero-stats">
-      <div class="hs"><b data-count="150" data-suffix="+">0</b><span>procesos automatizados</span></div>
-      <div class="hs"><b data-count="40" data-suffix="%">0</b><span>reducción promedio en tiempos</span></div>
-      <div class="hs"><b data-count="5" data-suffix="">0</b><span>sistemas reales en producción</span></div>
-    </div>
-    <div class="hero-ctas">
-      <a href="#contacto" class="cta-btn">Agendar diagnóstico gratuito<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="#proyectos" class="cta-ghost">Ver casos reales ↓</a>
-    </div>
-    <p class="hero-reassurance"><span></span>Sin costo inicial · Alcance y precio por escrito · Acompañamiento humano</p>
-  </div>
   <div class="scrollcue"><span>Scroll</span><span class="wire"></span></div>
 </section>
 
@@ -925,155 +843,6 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var video = document.getElementById('intro-video');
   if(video && reduced){ video.removeAttribute('autoplay'); video.pause(); }
-})();
-
-(function(){
-  var canvas = document.getElementById('net-canvas');
-  var ctx = canvas.getContext('2d');
-  var w,h,nodes;
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var mouse = {x:-9999, y:-9999, active:false};
-  var running = true;
-  var bootT0 = null;
-  var bootDur = 1200;
-  var COLORS = {
-    light:{ dot:'rgba(46,155,99,0.85)', line:'rgba(46,155,99,', mouseLine:'rgba(46,155,99,' },
-    dark:{ dot:'rgba(63,213,132,0.85)', line:'rgba(159,205,178,', mouseLine:'rgba(63,213,132,' }
-  };
-  function colors(){ return document.documentElement.getAttribute('data-theme')==='dark' ? COLORS.dark : COLORS.light; }
-
-  function resize(){
-    w = canvas.width = canvas.offsetWidth * devicePixelRatio;
-    h = canvas.height = canvas.offsetHeight * devicePixelRatio;
-  }
-  function initNodes(){
-    var count = Math.max(34, Math.floor((canvas.offsetWidth*canvas.offsetHeight)/30000));
-    var cx = w/2, cy = h/2;
-    nodes = [];
-    for(var i=0;i<count;i++){
-      var tx = Math.random()*w, ty = Math.random()*h;
-      nodes.push({
-        x: reduced ? tx : cx+(Math.random()-0.5)*60,
-        y: reduced ? ty : cy+(Math.random()-0.5)*60,
-        tx:tx, ty:ty,
-        vx:(Math.random()-0.5)*0.25*devicePixelRatio, vy:(Math.random()-0.5)*0.25*devicePixelRatio,
-        r: (Math.random()*1.6+1)*devicePixelRatio
-      });
-    }
-  }
-  function step(now){
-    if(!running){ requestAnimationFrame(step); return; }
-    ctx.clearRect(0,0,w,h);
-    var c = colors();
-    var maxDist = 160*devicePixelRatio;
-    var mr = 220*devicePixelRatio;
-
-    var booting = false, bp = 1;
-    if(bootT0!==null && !reduced){
-      bp = Math.min(1, (now-bootT0)/bootDur);
-      booting = bp<1;
-    }
-
-    for(var i=0;i<nodes.length;i++){
-      var n = nodes[i];
-      if(booting){
-        n.x = n.x + (n.tx-n.x)*0.06;
-        n.y = n.y + (n.ty-n.y)*0.06;
-      } else if(!reduced){
-        n.x+=n.vx; n.y+=n.vy;
-        if(mouse.active){
-          var mdx = n.x-mouse.x, mdy = n.y-mouse.y;
-          var mdist = Math.sqrt(mdx*mdx+mdy*mdy);
-          if(mdist < mr && mdist > 0.01){
-            var force = (1-mdist/mr)*0.55;
-            n.x += (mdx/mdist)*force*devicePixelRatio;
-            n.y += (mdy/mdist)*force*devicePixelRatio;
-          }
-        }
-      }
-      if(n.x<0||n.x>w) n.vx*=-1;
-      if(n.y<0||n.y>h) n.vy*=-1;
-    }
-    for(var i=0;i<nodes.length;i++){
-      for(var j=i+1;j<nodes.length;j++){
-        var a=nodes[i], b=nodes[j];
-        var dx=a.x-b.x, dy=a.y-b.y;
-        var dist=Math.sqrt(dx*dx+dy*dy);
-        if(dist<maxDist){
-          ctx.strokeStyle = c.line+(0.16*(1-dist/maxDist))+')';
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
-        }
-      }
-      if(mouse.active && !booting){
-        var a=nodes[i];
-        var dx=a.x-mouse.x, dy=a.y-mouse.y;
-        var dist=Math.sqrt(dx*dx+dy*dy);
-        if(dist<mr){
-          ctx.strokeStyle = c.mouseLine+(0.32*(1-dist/mr))+')';
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke();
-        }
-      }
-    }
-    for(var i=0;i<nodes.length;i++){
-      var n = nodes[i];
-      ctx.fillStyle = c.dot;
-      ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2); ctx.fill();
-    }
-    requestAnimationFrame(step);
-  }
-  resize(); initNodes();
-  window.addEventListener('resize', function(){ resize(); initNodes(); });
-  var heroSec = document.getElementById('hero');
-  heroSec.addEventListener('mousemove', function(ev){
-    var rect = canvas.getBoundingClientRect();
-    mouse.x = (ev.clientX-rect.left)*devicePixelRatio;
-    mouse.y = (ev.clientY-rect.top)*devicePixelRatio;
-    mouse.active = true;
-    var hi = document.getElementById('hero-inner');
-    var px = (ev.clientX-rect.left)/rect.width - 0.5;
-    var py = (ev.clientY-rect.top)/rect.height - 0.5;
-    if(!reduced) hi.style.transform = 'translate('+(px*-10)+'px,'+(py*-8)+'px)';
-  });
-  heroSec.addEventListener('mouseleave', function(){
-    mouse.active = false;
-    var hi = document.getElementById('hero-inner');
-    hi.style.transform = 'translate(0,0)';
-  });
-  var heroIO = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ running = e.isIntersecting; });
-  }, {threshold:0.01});
-  heroIO.observe(heroSec);
-  requestAnimationFrame(function(now){
-    bootT0 = now;
-    var hi = document.getElementById('hero-inner');
-    setTimeout(function(){ hi.classList.add('ready'); }, reduced ? 0 : 420);
-    step(now);
-  });
-})();
-
-(function(){
-  var stats = document.querySelectorAll('.hero-stats b');
-  var done = false;
-  function run(){
-    if(done) return; done = true;
-    stats.forEach(function(el){
-      var target = parseFloat(el.getAttribute('data-count'));
-      var suffix = el.getAttribute('data-suffix')||'';
-      var start = performance.now();
-      var dur = 1400;
-      function tick(now){
-        var p = Math.min(1, (now-start)/dur);
-        var eased = 1-Math.pow(1-p,3);
-        var val = Math.round(target*eased);
-        el.textContent = val + suffix;
-        if(p<1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    });
-  }
-  setTimeout(run, 500);
 })();
 
 (function(){
