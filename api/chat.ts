@@ -2,11 +2,12 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import Anthropic from "@anthropic-ai/sdk";
 import { crearLimitador, generarRespuesta, MAX_LARGO_MENSAJE, MAX_MENSAJES_HISTORIAL, type MensajeAgente } from "../lib/nortiaAgent";
 
-// Rate limit en memoria por IP — se reinicia en cada cold start y no se
-// comparte entre instancias concurrentes. Es una protección básica contra
-// abuso puntual, no una garantía dura; suficiente para un widget de landing
-// de bajo tráfico sin agregar infraestructura adicional (Redis/KV).
-const estaLimitado = crearLimitador(12, 5 * 60 * 1000);
+// El visitante tiene derecho a 1 sola consulta con el asistente de la web (por IP,
+// cada 24 horas). Es en memoria — se reinicia en cada cold start y no se comparte
+// entre instancias concurrentes, así que es una protección best-effort, no una
+// garantía dura; suficiente para un widget de landing de bajo tráfico sin agregar
+// infraestructura adicional (Redis/KV).
+const estaLimitado = crearLimitador(1, 24 * 60 * 60 * 1000);
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
@@ -18,7 +19,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const ip = (Array.isArray(ipHeader) ? ipHeader[0] : ipHeader)?.split(",")[0]?.trim() || req.socket.remoteAddress || "desconocida";
 
   if (estaLimitado(ip)) {
-    res.status(429).json({ error: "Demasiados mensajes seguidos. Espera unos minutos o escríbenos por WhatsApp." });
+    res.status(429).json({ error: "Ya usaste tu consulta con el asistente. Para seguir conversando, escríbenos por WhatsApp." });
     return;
   }
 

@@ -498,6 +498,8 @@
   .ai-msg.usuario{ align-self:flex-end; background:var(--mint); color:#06170f; border-bottom-right-radius:5px; }
   .ai-msg.asistente{ align-self:flex-start; background:var(--bg-elev-soft); color:var(--ink); border-bottom-left-radius:5px; }
   .ai-msg.error{ align-self:flex-start; background:rgba(220,60,60,0.12); color:#c0392b; }
+  .ai-msg.aviso{ align-self:flex-start; background:var(--mint-tint); color:var(--ink); }
+  .ai-msg.aviso a{ color:var(--mint); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
 
   .ai-typing{ align-self:flex-start; display:flex; gap:4px; padding:13px 15px; background:var(--bg-elev-soft); border-radius:16px; border-bottom-left-radius:5px; }
   .ai-typing span{ width:6px; height:6px; border-radius:50%; background:var(--ink-faint); animation:ai-bounce 1.2s infinite ease-in-out; }
@@ -956,6 +958,7 @@
   var abierto = false;
   var enviando = false;
   var saludoMostrado = false;
+  var yaConsultado = false;
 
   function escaparHtml(texto){
     var div = document.createElement('div');
@@ -970,6 +973,20 @@
     mensajesEl.appendChild(el);
     mensajesEl.scrollTop = mensajesEl.scrollHeight;
     return el;
+  }
+
+  var WHATSAPP_HTML = '<a href="https://wa.me/56975221980" target="_blank" rel="noopener">WhatsApp</a>';
+
+  function bloquearConsultaUsada(){
+    yaConsultado = true;
+    var el = document.createElement('div');
+    el.className = 'ai-msg aviso';
+    el.innerHTML = 'Esa fue tu consulta gratuita con el asistente. Para seguir conversando, escríbenos por ' + WHATSAPP_HTML + '.';
+    mensajesEl.appendChild(el);
+    mensajesEl.scrollTop = mensajesEl.scrollHeight;
+    input.disabled = true;
+    input.placeholder = 'Ya usaste tu consulta gratuita';
+    sendBtn.disabled = true;
   }
 
   function mostrarTyping(){
@@ -1013,7 +1030,7 @@
 
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
-    if(enviando) return;
+    if(enviando || yaConsultado) return;
     var texto = input.value.trim();
     if(!texto) return;
 
@@ -1029,12 +1046,17 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ messages: historial })
     })
-      .then(function(resp){ return resp.json().then(function(data){ return { ok: resp.ok, data: data }; }); })
+      .then(function(resp){ return resp.json().then(function(data){ return { ok: resp.ok, status: resp.status, data: data }; }); })
       .then(function(res){
         quitarTyping();
+        if(res.status === 429){
+          bloquearConsultaUsada();
+          return;
+        }
         if(res.ok && res.data && res.data.reply){
           agregarMensaje('asistente', res.data.reply);
           historial.push({ role: 'assistant', content: res.data.reply });
+          bloquearConsultaUsada();
         } else {
           agregarMensaje('error', (res.data && res.data.error) || 'No pude responder. Escríbenos por WhatsApp y te ayudamos.');
         }
@@ -1045,7 +1067,7 @@
       })
       .finally(function(){
         enviando = false;
-        sendBtn.disabled = false;
+        if(!yaConsultado) sendBtn.disabled = false;
       });
   });
 })();
