@@ -1,3 +1,6 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/google67bfa5956af053eb.html", "destination": "/google67bfa5956af053eb.html" }
+  ]
 }
